@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шайба — стена кричалок</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Шайба!</h1>
+    <p class="subtitle">Стена хоккейных кричалок</p>
+    <div class="versions">
+      <span id="fe-version"></span>
+      <span id="be-version"></span>
+      <span id="instance-id"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Оставить кричалку</h2>
+      <form id="cheer-form">
+        <input type="text" id="name" placeholder="Твоё имя" maxlength="50" required />
+        <select id="team" required>
+          <option value="">Выбери команду</option>
+          <option value="Трактор">Трактор</option>
+          <option value="Автомобилист">Автомобилист</option>
+          <option value="Динамо">Динамо Москва</option>
+          <option value="Авангард">Авангард</option>
+          <option value="Металлург">Металлург Мг</option>
+          <option value="Локомотив">Локомотив</option>
+        </select>
+        <textarea id="message" placeholder="Твоя кричалка..." maxlength="280" required></textarea>
+        <button type="submit">Забить шайбу</button>
+      </form>
+      <div id="form-status"></div>
+    </section>
+
+    <section class="cheers-section">
+      <h2>Кричалки болельщиков</h2>
+      <div id="cheers-list"><p class="loading">Загрузка...</p></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

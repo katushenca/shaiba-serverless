@@ -1,0 +1,40 @@
+openapi: "3.0.0"
+info:
+  title: Shaiba API Gateway
+  version: "1.0.0"
+
+paths:
+  /api/{path+}:
+    x-yc-apigateway-any-method:
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: "${CONTAINER_ID}"
+        service_account_id: "${SERVICE_ACCOUNT_ID}"
+      parameters:
+        - name: path
+          in: path
+          required: false
+          schema:
+            type: string
+
+  /{path+}:
+    get:
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: "${BUCKET_NAME}"
+        object: "{path}"
+        service_account_id: "${SERVICE_ACCOUNT_ID}"
+      parameters:
+        - name: path
+          in: path
+          required: false
+          schema:
+            type: string
+
+  /:
+    get:
+      x-yc-apigateway-integration:
+        type: object_storage
+        bucket: "${BUCKET_NAME}"
+        object: "index.html"
+        service_account_id: "${SERVICE_ACCOUNT_ID}"
